@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 成都出游搭子 - 暗色主题 */
+:root {
+  --cd-primary: #1a1a2e;
+  --cd-secondary: #16213e;
+  --cd-tertiary: #0f3460;
+  --cd-accent: #e94560;
+  --cd-accent-light: #ff6b6b;
+  --cd-text: #ffffff;
+  --cd-text-secondary: #b8c5d6;
+  --cd-text-muted: #7a8ba3;
+  --cd-border: #1a1a2e;
+  --cd-card: rgba(22, 33, 62, 0.95);
+  --cd-success: #4bb34b;
+  --cd-warning: #ffd600;
+  --cd-danger: #e94560;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--cd-primary);
+  color: var(--cd-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条 - 暗色 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cd-tertiary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cd-accent);
+}
+
+/* 输入框样式 */
+input, textarea, select {
+  background: var(--cd-secondary);
+  border: 1px solid var(--cd-tertiary);
+  color: var(--cd-text);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--cd-accent);
+  box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.15);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--cd-text-muted);
+}
+
+/* 按钮基础样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--cd-accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--cd-accent-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+}
+
+.btn-secondary {
+  background: var(--cd-tertiary);
+  color: var(--cd-text);
+}
+
+.btn-secondary:hover {
+  background: #1a4a7a;
+}
+
+.btn-danger {
+  background: var(--cd-danger);
+  color: white;
+}
+
+/* 卡片样式 */
+.card {
+  background: var(--cd-card);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* 状态标签 */
+.status-pending {
+  background: rgba(255, 214, 0, 0.15);
+  color: var(--cd-warning);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-approved {
+  background: rgba(75, 179, 75, 0.15);
+  color: var(--cd-success);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-rejected {
+  background: rgba(233, 69, 96, 0.15);
+  color: var(--cd-danger);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--cd-primary) 0%, var(--cd-secondary) 100%);
+}
+
+/* 顶部导航 */
+.page-header {
+  background: rgba(26, 26, 46, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
